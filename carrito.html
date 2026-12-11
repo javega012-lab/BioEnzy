@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras | BioEnzy Detergente Biodegradable</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="CSS/estilos.css">
+    <meta name="description" content="Finaliza tu compra de detergente biodegradable BioEnzy, aplica tu cupón promocional, acumula Eco-Puntos y elige entrega en tienda o domicilio.">
+    <meta name="keywords" content="comprar BioEnzy, carrito BioEnzy, detergente biodegradable en línea, cupón BioEnzy">
+    <meta name="author" content="BioEnzy Team">
+</head>
+
+<nav class="navbar navbar-expand-lg navbar-bioenzy p-3 mb-3 shadow-sm sticky-top">
+<div class="container">
+<a class="navbar-brand d-flex align-items-center" href="index.html">
+<img src="Imagenes/logo.jpg" alt="Logo BioEnzy" width="46" height="46" class="logo-nav">
+<span>BIOENZY</span>
+</a>
+
+<div class="collapse navbar-collapse" id="menuSuperior">
+<ul class="navbar-nav ms-auto me-3 bg-transparent border-0 p-0">
+<li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+<li class="nav-item dropdown">
+<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Explorar BioEnzy</a>
+<ul class="dropdown-menu">
+<li><a class="dropdown-item" href="catalogo.html">Catálogo y Membresía</a></li>
+<li><a class="dropdown-item" href="puntos de refil.html">Puntos de Refil</a></li>
+<li><a class="dropdown-item" href="nosotros.html">Sobre Nosotros</a></li>
+</ul>
+</li>
+<li class="nav-item">
+<a class="nav-link active" href="carrito.html">Carrito <span class="badge bg-success contador-carrito">0</span></a>
+</li>
+<li class="nav-item"><a class="nav-link" href="cuenta.html">Mi Cuenta</a></li>
+</ul>
+</div>
+
+<button class="btn btn-bioenzy d-flex align-items-center" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateralBioEnzy">
+<span class="navbar-toggler-icon me-2"></span>
+<span>Menú</span>
+</button>
+</div>
+</nav>
+
+<div class="offcanvas offcanvas-end offcanvas-bioenzy" tabindex="-1" id="menuLateralBioEnzy">
+<div class="offcanvas-header">
+<div class="d-flex align-items-center">
+<img src="Imagenes/logo.jpg" alt="Logo BioEnzy" width="38" height="38" class="logo-offcanvas">
+<h5 class="offcanvas-title mb-0">Menú BioEnzy</h5>
+</div>
+<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+</div>
+
+<div class="offcanvas-body d-flex flex-column justify-content-between">
+<div>
+<p class="small text-muted mb-2"><strong>Partes de la página</strong></p>
+<div class="list-group mb-4 shadow-sm">
+<a href="index.html" class="list-group-item list-group-item-action">Inicio — Bienvenida e Impacto</a>
+<a href="catalogo.html" class="list-group-item list-group-item-action">Catálogo — Botellas, Galón y Membresía</a>
+<a href="puntos de refil.html" class="list-group-item list-group-item-action">Puntos de Refil — Tiendas Estado Natural</a>
+<a href="nosotros.html" class="list-group-item list-group-item-action">Sobre Nosotros — Equipo y Normatividad</a>
+<a href="carrito.html" class="list-group-item list-group-item-action">Carrito de Compras — Resumen y Pago</a>
+<a href="cuenta.html" class="list-group-item list-group-item-action">Mi Cuenta — Eco-Puntos e Historial</a>
+</div>
+</div>
+
+<div class="caja-redes-menu shadow-sm">
+<h3>Síguenos en nuestras redes</h3>
+<p class="small">Conoce tips ecológicos, nuevos puntos de refil y promociones de BioEnzy:</p>
+<a href="https://www.instagram.com/bioenzy.mx?cplk=eHdyOGZmcXFsdXg5" target="_blank" class="btn-instagram w-100 mb-2">Instagram (@bioenzy.mx)</a>
+<p class="small text-muted mb-0 mt-2">contacto@bioenzy.mx</p>
+</div>
+</div>
+</div>
+
+<main class="container my-4">
+<section class="caja-seccion shadow-sm">
+<h1>Carrito de Compras</h1>
+
+<div class="row mt-4">
+<div class="col-md-8 mb-3">
+<h2>Lista de Productos Agregados</h2>
+<div id="listaProductosCarrito"></div>
+</div>
+
+<div class="col-md-4 mb-3">
+<div class="card p-4 shadow-sm">
+<h2>Resumen de Pago</h2>
+
+<label for="inputCupon" class="form-label small"><strong>¿Tienes un cupón?</strong></label>
+<div class="input-group mb-1">
+<input type="text" id="inputCupon" class="form-control" placeholder="Ej. BIOENZY15">
+<button class="btn btn-outline-dark" type="button" id="btnAplicarCupon">Aplicar</button>
+</div>
+<p id="mensajeCuponError" class="small text-danger mb-2 d-none">Cupón no válido. Prueba con BIOENZY15 o BIOENZY25.</p>
+
+<p class="mb-1 mt-2"><strong>Subtotal:</strong> <span id="resumenSubtotal">$350.84 MXN</span></p>
+<p class="mb-1 text-success d-none" id="filaDescuento"><strong>Descuento:</strong> <span id="resumenDescuento">-$0.00 MXN</span></p>
+<p class="mb-1"><strong>Envío / Recolección:</strong> $0.00 MXN</p>
+<p class="mb-2 text-success"><strong>Eco-Puntos:</strong> <span id="resumenPuntos">+40 pts</span></p>
+<hr>
+<h3>Total: <span id="resumenTotal">$350.84 MXN</span></h3>
+<p class="small text-muted">Métodos disponibles: Tarjeta, Mercado Pago o SPEI.</p>
+
+<button type="button" class="btn btn-bioenzy w-100 btn-lg mt-2" data-bs-toggle="modal" data-bs-target="#modalPagoBioEnzy">
+Pagar Ahora
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+<div id="toastCupon" class="toast border border-success" role="alert" aria-live="assertive" aria-atomic="true">
+<div class="toast-header" style="background-color: #a6cb99; color: #1f4e3d;">
+<img src="Imagenes/logo.jpg" class="rounded me-2" alt="BioEnzy" width="22" height="22">
+<strong class="me-auto" id="toastTitulo">BioEnzy Promociones</strong>
+<small>Ahora</small>
+<button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+</div>
+<div class="toast-body bg-white" id="toastCuerpo">
+¡Cupón aplicado con éxito! Se ha validado tu descuento ecológico en el carrito.
+</div>
+</div>
+</div>
+
+<div class="modal fade modal-bioenzy" id="modalPagoBioEnzy" tabindex="-1" aria-hidden="true">
+<div class="modal-dialog modal-lg modal-dialog-centered">
+<div class="modal-content">
+<div class="modal-header">
+<div class="d-flex align-items-center">
+<img src="Imagenes/logo.jpg" alt="Logo BioEnzy" width="36" height="36" class="logo-offcanvas">
+<h5 class="modal-title mb-0">Finalizar Compra — BioEnzy</h5>
+</div>
+<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+</div>
+
+<form id="formFinalizarCompra" action="https://formspree.io/f/mdezarlp" method="POST">
+<input type="hidden" name="_cc" value="ja.vega012@ebc.edu.mx">
+<input type="hidden" name="productos_pedido" id="hiddenProductosPedido">
+<input type="hidden" name="total_pedido" id="hiddenTotalPedido">
+<div class="modal-body p-4">
+<div class="alert alert-success d-flex justify-content-between align-items-center">
+<span>Total a pagar por tu pedido ecológico:</span>
+<strong class="fs-5" id="modalTotalResumen">$350.84 MXN</strong>
+</div>
+
+<h3 class="mt-2">1. Datos de Entrega</h3>
+<div class="row">
+<div class="col-md-6 mb-3">
+<label for="modalidadEntrega" class="form-label"><strong>Modalidad de entrega</strong></label>
+<select class="form-select" id="modalidadEntrega" name="modalidad_entrega">
+<option value="tienda">Recolección gratis en Tienda Estado Natural (CDMX)</option>
+<option value="domicilio">Envío ecológico a domicilio</option>
+<option value="digital">Activación inmediata por correo (Membresía Digital)</option>
+</select>
+</div>
+<div class="col-md-6 mb-3">
+<label for="telefonoContacto" class="form-label"><strong>Teléfono / WhatsApp</strong></label>
+<input type="tel" class="form-control" id="telefonoContacto" name="telefono_contacto" placeholder="55 1234 5678" required>
+</div>
+</div>
+
+<div class="mb-3">
+<label for="direccionEnvio" class="form-label"><strong>Sucursal, Correo o Dirección completa</strong></label>
+<input type="text" class="form-control" id="direccionEnvio" name="direccion_envio" placeholder="Ej. Estado Natural Coyoacán o Calle, Número, Colonia y C.P." required>
+</div>
+
+<hr>
+
+<h3>2. Método de Pago y Tarjeta</h3>
+<div class="mb-3">
+<div class="form-check form-check-inline">
+<input class="form-check-input" type="radio" name="metodoPago" id="pagoTarjeta" value="Tarjeta Crédito / Débito" checked>
+<label class="form-check-label" for="pagoTarjeta">Tarjeta Crédito / Débito</label>
+</div>
+<div class="form-check form-check-inline">
+<input class="form-check-input" type="radio" name="metodoPago" id="pagoMercado" value="Mercado Pago">
+<label class="form-check-label" for="pagoMercado">Mercado Pago</label>
+</div>
+<div class="form-check form-check-inline">
+<input class="form-check-input" type="radio" name="metodoPago" id="pagoSpei" value="Transferencia SPEI">
+<label class="form-check-label" for="pagoSpei">Transferencia SPEI</label>
+</div>
+</div>
+
+<div class="row">
+<div class="col-md-6 mb-3">
+<label for="nombreTitular" class="form-label"><strong>Nombre del titular</strong></label>
+<input type="text" class="form-control" id="nombreTitular" name="nombre_titular" placeholder="Como aparece en la tarjeta" required>
+</div>
+<div class="col-md-6 mb-3">
+<label for="numeroTarjeta" class="form-label"><strong>Número de tarjeta</strong></label>
+<input type="text" class="form-control" id="numeroTarjeta" name="numero_tarjeta" placeholder="0000 0000 0000 0000" maxlength="19" required>
+</div>
+</div>
+
+<div class="row">
+<div class="col-md-6 mb-3">
+<label for="fechaVencimiento" class="form-label"><strong>Fecha de vencimiento (MM/AA)</strong></label>
+<input type="text" class="form-control" id="fechaVencimiento" name="fecha_vencimiento" placeholder="08/29" maxlength="5" required>
+</div>
+<div class="col-md-6 mb-3">
+<label for="codigoCvv" class="form-label"><strong>Código de seguridad (CVV)</strong></label>
+<input type="password" class="form-control" id="codigoCvv" name="codigo_cvv" placeholder="123" maxlength="4" required>
+</div>
+</div>
+
+<div class="form-check mt-2">
+<input class="form-check-input" type="checkbox" id="terminosCompra" name="acepta_terminos" value="Sí" required>
+<label class="form-check-label" for="terminosCompra">
+Acepto los <strong>Términos y Condiciones</strong> y confirmo mis datos de compra.
+</label>
+</div>
+</div>
+
+<div class="modal-footer">
+<button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Cancelar</button>
+<button type="submit" class="btn btn-bioenzy btn-lg">Confirmar Pago (<span id="modalTotalBoton">$350.84 MXN</span>)</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+
+<footer class="py-4 mt-4 shadow-sm">
+<div class="container">
+<div class="row text-center align-items-center">
+<div class="col-md-4 mb-3">
+<h5>BioEnzy</h5>
+<p class="mb-0">Primer detergente 100% biodegradable para trastes hecho con enzimas naturales de cáscara de piña.</p>
+</div>
+<div class="col-md-4 mb-3">
+<h5>Contacto</h5>
+<p class="mb-2">contacto@bioenzy.mx<br>CDMX, México (Tiendas Estado Natural)</p>
+<a href="https://wa.me/5215561766947?text=Hola%20BioEnzy%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20sus%20detergentes%20biodegradables%20y%20puntos%20de%20refil." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">Enviar mensaje por WhatsApp</a>
+</div>
+<div class="col-md-4 mb-3">
+<h5>Síguenos</h5>
+<p class="mb-2">Conoce nuestras novedades y tips ecológicos:</p>
+<a href="https://www.instagram.com/bioenzy.mx?cplk=eHdyOGZmcXFsdXg5" target="_blank" class="btn-instagram">Síguenos en Instagram</a>
+</div>
+</div>
+<div class="text-center mt-3 pt-3 border-top border-success">
+<small>© 2026 BioEnzy. Todos los derechos reservados.</small>
+</div>
+</div>
+</footer>
+
+<script
+
+src="https://cdn.jsdelivr.net/npm/bootstr
+ap@5.3.8/dist/js/bootstrap.bundle.min.j
+
+s"></script>
+
+</body>
+</html>
+
+<script>
+const CLAVE_CARRITO = 'bioenzy_carrito_v1';
+let descuentoActivo = 0;
+
+function obtenerCarrito() {
+    const guardado = localStorage.getItem(CLAVE_CARRITO);
+    if (guardado) {
+        return JSON.parse(guardado);
+    }
+    return [
+        { id: 'botella-1l', nombre: 'Botella BioEnzy 1 Litro', descripcion: 'Envase nuevo biodegradable', precio: 65.42, puntos: 10, imagen: 'Imagenes/producto.jpeg', cantidad: 2 },
+        { id: 'galon-4l', nombre: 'Presentación Galón (4L)', descripcion: 'Envase familiar biodegradable', precio: 220.00, puntos: 20, imagen: 'Imagenes/botella 1 galon.jpg', cantidad: 1 }
+    ];
+}
+
+function guardarCarrito(carrito) {
+    localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
+    actualizarBadgeCarrito();
+}
+
+function actualizarBadgeCarrito() {
+    const carrito = obtenerCarrito();
+    const totalPiezas = carrito.reduce((acum, item) => acum + item.cantidad, 0);
+    document.querySelectorAll('.contador-carrito').forEach(badge => {
+        badge.textContent = totalPiezas;
+    });
+}
+
+function mostrarToast(titulo, mensaje) {
+    const toastEl = document.getElementById('toastCupon');
+    if (!toastEl) return;
+    document.getElementById('toastTitulo').textContent = titulo;
+    document.getElementById('toastCuerpo').textContent = mensaje;
+    new bootstrap.Toast(toastEl).show();
+}
+
+function renderizarCarrito() {
+    const contenedor = document.getElementById('listaProductosCarrito');
+    if (!contenedor) return;
+
+    const carrito = obtenerCarrito();
+    contenedor.innerHTML = '';
+
+    if (carrito.length === 0) {
+        contenedor.innerHTML = `
+            <div class="card p-4 text-center shadow-sm">
+                <h3>Tu carrito está vacío</h3>
+                <p class="mb-3">Aún no has guardado productos o membresías de BioEnzy.</p>
+                <div><a href="catalogo.html" class="btn btn-bioenzy">Ir al Catálogo</a></div>
+            </div>
+        `;
+        actualizarResumenPago(0, 0);
+        return;
+    }
+
+    let subtotal = 0;
+    let totalPuntos = 0;
+
+    carrito.forEach((item, index) => {
+        subtotal += item.precio * item.cantidad;
+        totalPuntos += item.puntos * item.cantidad;
+
+        const tarjeta = document.createElement('div');
+        tarjeta.className = 'card p-3 mb-3 shadow-sm';
+        tarjeta.innerHTML = `
+            <div class="row align-items-center">
+                <div class="col-md-3 text-center">
+                    <img src="${item.imagen}" alt="${item.nombre}" width="100" height="80" class="img-marco">
+                </div>
+                <div class="col-md-5">
+                    <h3>${item.nombre}</h3>
+                    <p class="mb-1">${item.descripcion} - $${item.precio.toFixed(2)} MXN c/u</p>
+                    <span class="badge bg-success">+${item.puntos * item.cantidad} Eco-Puntos</span>
+                </div>
+                <div class="col-md-4 text-center mt-2 mt-md-0">
+                    <label class="form-label small mb-1"><strong>Cantidad</strong></label>
+                    <div class="input-group input-group-sm justify-content-center mb-2">
+                        <button class="btn btn-outline-dark" type="button" onclick="modificarCantidad(${index}, -1)">-</button>
+                        <input type="text" class="form-control text-center fw-bold" value="${item.cantidad}" style="max-width: 50px;" readonly>
+                        <button class="btn btn-outline-dark" type="button" onclick="modificarCantidad(${index}, 1)">+</button>
+                    </div>
+                    <button class="btn btn-link text-danger btn-sm p-0 text-decoration-none" type="button" onclick="eliminarProducto(${index})">Eliminar</button>
+                </div>
+            </div>
+        `;
+        contenedor.appendChild(tarjeta);
+    });
+
+    actualizarResumenPago(subtotal, totalPuntos);
+}
+
+function modificarCantidad(indice, cambio) {
+    const carrito = obtenerCarrito();
+    if (!carrito[indice]) return;
+    carrito[indice].cantidad += cambio;
+    if (carrito[indice].cantidad <= 0) {
+        carrito.splice(indice, 1);
+    }
+    guardarCarrito(carrito);
+    renderizarCarrito();
+}
+
+function eliminarProducto(indice) {
+    const carrito = obtenerCarrito();
+    carrito.splice(indice, 1);
+    guardarCarrito(carrito);
+    renderizarCarrito();
+}
+
+function actualizarResumenPago(subtotal, totalPuntos) {
+    const montoDescuento = subtotal * descuentoActivo;
+    const totalFinal = Math.max(0, subtotal - montoDescuento);
+
+    document.getElementById('resumenSubtotal').textContent = `$${subtotal.toFixed(2)} MXN`;
+    document.getElementById('resumenPuntos').textContent = `+${totalPuntos} pts`;
+    document.getElementById('resumenTotal').textContent = `$${totalFinal.toFixed(2)} MXN`;
+    document.getElementById('modalTotalResumen').textContent = `$${totalFinal.toFixed(2)} MXN`;
+    document.getElementById('modalTotalBoton').textContent = `$${totalFinal.toFixed(2)} MXN`;
+
+    const hiddenProductos = document.getElementById('hiddenProductosPedido');
+    const hiddenTotal = document.getElementById('hiddenTotalPedido');
+    if (hiddenProductos && hiddenTotal) {
+        const carrito = obtenerCarrito();
+        hiddenProductos.value = carrito.map(i => `${i.cantidad}x ${i.nombre}`).join(', ');
+        hiddenTotal.value = `$${totalFinal.toFixed(2)} MXN`;
+    }
+
+    const filaDescuento = document.getElementById('filaDescuento');
+    const resumenDescuento = document.getElementById('resumenDescuento');
+    if (descuentoActivo > 0 && subtotal > 0) {
+        filaDescuento.classList.remove('d-none');
+        resumenDescuento.textContent = `-$${montoDescuento.toFixed(2)} MXN (${descuentoActivo * 100}%)`;
+    } else {
+        filaDescuento.classList.add('d-none');
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    actualizarBadgeCarrito();
+    renderizarCarrito();
+
+    document.getElementById('btnAplicarCupon').addEventListener('click', function () {
+        const codigo = document.getElementById('inputCupon').value.trim().toUpperCase();
+        const mensajeError = document.getElementById('mensajeCuponError');
+
+        if (codigo === 'BIOENZY15') {
+            descuentoActivo = 0.15;
+            mensajeError.classList.add('d-none');
+            renderizarCarrito();
+            mostrarToast('Cupón BIOENZY15 aplicado', 'Obtuviste 15% de descuento ecológico en tu compra.');
+        } else if (codigo === 'BIOENZY25') {
+            descuentoActivo = 0.25;
+            mensajeError.classList.add('d-none');
+            renderizarCarrito();
+            mostrarToast('Cupón BIOENZY25 aplicado', 'Obtuviste 25% de descuento ecológico en tu compra.');
+        } else {
+            descuentoActivo = 0;
+            renderizarCarrito();
+            mensajeError.classList.remove('d-none');
+        }
+    });
+
+    const formFinalizarCompra = document.getElementById('formFinalizarCompra');
+    formFinalizarCompra.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        try {
+            await fetch(formFinalizarCompra.action, {
+                method: 'POST',
+                body: new FormData(formFinalizarCompra),
+                headers: { 'Accept': 'application/json' }
+            });
+        } catch (error) {}
+
+        localStorage.setItem(CLAVE_CARRITO, JSON.stringify([]));
+        descuentoActivo = 0;
+        actualizarBadgeCarrito();
+        renderizarCarrito();
+        formFinalizarCompra.reset();
+        const modalInstance = bootstrap.Modal.getInstance(document.getElementById('modalPagoBioEnzy'));
+        if (modalInstance) modalInstance.hide();
+        mostrarToast('¡Compra confirmada!', 'Tu pedido ecológico BioEnzy fue procesado con éxito.');
+    });
+});
+</script>
